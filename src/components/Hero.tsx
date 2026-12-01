@@ -36,7 +36,8 @@ function HeroVisual() {
           </div>
         </div>
       </div>
-      <div className="absolute -right-2 top-10 flex h-16 w-16 items-center justify-center rounded-full bg-gold/90 font-serif text-2xl text-navy-950 shadow-lift">₹</div>
+      <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 2.2, duration: .7 }} className="absolute -right-4 top-8 rounded-2xl border border-white/15 bg-navy-800/80 px-4 py-3 text-xs text-ivory/70 shadow-lift backdrop-blur-md"><span className="block text-[10px] uppercase tracking-widest text-gold-light">Focus</span><strong className="mt-1 block font-serif text-lg text-ivory">Long-term growth</strong></motion.div>
+      <div className="absolute -right-2 top-28 flex h-16 w-16 items-center justify-center rounded-full bg-gold/90 font-serif text-2xl text-navy-950 shadow-lift">₹</div>
     </div>
   )
 }
@@ -44,12 +45,13 @@ function HeroVisual() {
 export function Hero() {
   return (
     <section id="home" className="on-dark relative isolate overflow-hidden bg-navy-900 pb-20 pt-32 sm:pb-28 sm:pt-40">
-      <div aria-hidden className="absolute inset-0 -z-10">
+      <div aria-hidden className="absolute inset-0 -z-10 finance-grid">
         <div className="absolute -left-32 top-0 h-[480px] w-[480px] rounded-full bg-emerald-deep/25 blur-[120px]" />
         <div className="absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-gold/10 blur-[120px]" />
-        <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)', backgroundSize: '64px 64px' }} />
+        <div className="pulse-ring absolute left-[42%] top-24 h-24 w-24 rounded-full border border-gold/30" />
       </div>
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
+        <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: .7 }} className="absolute left-5 top-24 hidden items-center gap-2 text-[10px] uppercase tracking-[.24em] text-ivory/50 sm:flex lg:left-8"><span className="h-1.5 w-1.5 rounded-full bg-emerald-rich shadow-[0_0_14px_#13805f]" /> Planning with purpose</motion.div>
         <div>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="eyebrow !text-gold-light">
             Personalized Financial Guidance

@@ -1,12 +1,12 @@
 import { MessageCircle } from 'lucide-react'
-import { Facebook, Instagram } from './BrandIcons'
+import { Instagram } from './BrandIcons'
 import { CONTACT, LINKS, NAV, ext } from '../lib/constants'
+import { SERVICE_GROUPS, servicePath } from '../lib/services'
 import { Logo } from './Logo'
 
 const footerNav = NAV.filter((n) => ['Home', 'About', 'Services', 'FAQ', 'Contact'].includes(n.label))
 const socials = [
   { icon: Instagram, label: 'Instagram', href: LINKS.instagram },
-  { icon: Facebook, label: 'Facebook', href: LINKS.facebook },
   { icon: MessageCircle, label: 'WhatsApp', href: LINKS.whatsapp },
 ]
 
@@ -23,6 +23,17 @@ export function Footer() {
           <ul className="mt-4 space-y-2">
             {footerNav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-ivory">{n.label}</a></li>)}
           </ul>
+          <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-gold-light">Legal</p>
+          <ul className="mt-4 space-y-2">
+            <li><a href="#privacy-policy" className="hover:text-ivory">Privacy</a></li>
+            <li><a href="#terms-&-conditions" className="hover:text-ivory">Terms</a></li>
+            <li><a href="#disclaimer" className="hover:text-ivory">Disclaimer</a></li>
+            <li><a href="#complaint-process" className="hover:text-ivory">Complaint process</a></li>
+          </ul>
+          <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-gold-light">Services</p>
+          <ul className="mt-4 space-y-2">
+            {SERVICE_GROUPS.flatMap((group) => group.services.slice(0, 1)).map((service) => <li key={service.slug}><a href={servicePath(service.slug)} className="hover:text-ivory">{service.title}</a></li>)}
+          </ul>
         </nav>
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-gold-light">Social</p>
@@ -34,7 +45,7 @@ export function Footer() {
         </div>
         <address className="not-italic">
           <p className="text-xs font-semibold uppercase tracking-widest text-gold-light">Contact</p>
-          <div className="mt-4">{CONTACT.addressLines.map((l) => <p key={l}>{l}</p>)}</div>
+          <div className="mt-4">{CONTACT.addressLines.map((l) => <p key={l}>{l}</p>)}<p className="mt-3">{CONTACT.phoneDisplay}</p><p>{CONTACT.officePhoneDisplay}</p></div>
         </address>
       </div>
       <div className="container-x mt-14 border-t border-white/10 pt-8 text-xs leading-relaxed text-ivory/55">

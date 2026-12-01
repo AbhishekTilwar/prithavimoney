@@ -2,6 +2,7 @@ import { MapPin } from 'lucide-react'
 import { ConsultButton } from './Button'
 import { GraphMotif } from './GraphMotif'
 import { Reveal } from './Reveal'
+import { servicePath } from '../lib/services'
 
 export function About() {
   return (
@@ -13,8 +14,10 @@ export function About() {
           <div className="lead mt-6 space-y-5">
             <p>At Prithavi Money, we believe financial planning isn&rsquo;t simply about numbers. It&rsquo;s about understanding where you are today, where you want to go, and creating a clear path between the two.</p>
             <p>Whether you&rsquo;re starting your investment journey, planning for major life goals, or looking for greater clarity around your finances, our approach is centered around your goals.</p>
+            <p><strong>All your financial services under one roof:</strong> in an emergency, you do not have to call multiple people—you can call us. We do not follow a “dekhte hain” culture; we aim to give every client the best experience.</p>
           </div>
           <div className="mt-8"><ConsultButton /></div>
+          <a href={servicePath('mca-roc-audits')} className="mt-4 inline-flex text-sm font-medium text-emerald-deep hover:underline">Explore business and NRI services →</a>
         </Reveal>
 
         <Reveal delay={0.1}>
