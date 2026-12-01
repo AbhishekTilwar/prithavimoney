@@ -1,4 +1,4 @@
-import { Compass, Eye, Hourglass, Target } from 'lucide-react'
+import { Compass, Eye, Hourglass, Target, TrendingUp } from 'lucide-react'
 import { Reveal } from './Reveal'
 
 const items = [
@@ -8,12 +8,34 @@ const items = [
   { icon: Hourglass, label: 'Long-Term Focus' },
 ]
 
+const tape = ['SIP', 'Income Tax', 'GST', 'Mutual Funds', 'Health & Term Insurance', 'Home Loans', 'Fixed Deposits & Bonds', 'MCA / ROC', 'Vehicle Insurance', 'Stock Broking']
+
+function TapeItems({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {tape.map((t) => (
+        <li key={t} className="flex items-center gap-2 px-6 text-xs font-semibold uppercase tracking-[0.2em] text-ivory/80">
+          <TrendingUp className="h-3.5 w-3.5 text-emerald-rich" strokeWidth={2.2} aria-hidden />
+          {t}
+          <span className="ml-6 h-1 w-1 rounded-full bg-gold/60" aria-hidden />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function TrustStrip() {
   return (
-    <section aria-label="Our principles" className="border-b border-navy-900/10 bg-ivory-100">
-      <Reveal className="container-x grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4">
+    <section aria-label="Our services and principles" className="border-b border-navy-900/10 bg-ivory-100">
+      <div className="ticker overflow-hidden border-y border-gold/20 bg-navy-950 py-3.5">
+        <div className="ticker-track">
+          <TapeItems />
+          <TapeItems hidden />
+        </div>
+      </div>
+      <Reveal className="container-x grid grid-cols-2 gap-3 py-8 sm:gap-4 lg:grid-cols-4">
         {items.map(({ icon: Icon, label }) => (
-          <div key={label} className="flex items-center justify-center gap-3 text-sm font-medium text-navy-900 sm:text-[15px]">
+          <div key={label} className="fin-card flex items-center justify-center gap-3 rounded-2xl border border-navy-900/[0.07] bg-white px-3 py-4 text-sm font-medium text-navy-900 shadow-soft sm:text-[15px]">
             <Icon className="h-5 w-5 shrink-0 text-gold" strokeWidth={1.5} aria-hidden />
             {label}
           </div>

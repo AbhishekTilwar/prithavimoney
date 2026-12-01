@@ -15,6 +15,7 @@ import { Learn } from './components/Learn'
 import { Legal } from './components/Legal'
 import { Loader } from './components/Loader'
 import { Navbar } from './components/Navbar'
+import { ScrollProgress } from './components/ScrollProgress'
 import { ServicePage } from './components/ServicePage'
 import { ServiceDiscovery } from './components/ServiceDiscovery'
 import { SipReference } from './components/SipReference'
@@ -25,5 +26,5 @@ import { serviceForPath } from './lib/services'
 export default function App() {
   const service = serviceForPath(window.location.pathname)
   if (service) return <MotionConfig reducedMotion="user"><ServicePage service={service} /></MotionConfig>
-  return <MotionConfig reducedMotion="user"><Loader /><Navbar /><main><Hero /><AdvertisementSection /><TrustStrip /><About /><ServiceDiscovery /><Journey /><Why /><GoalSelector /><Calculator /><SipReference /><Learn /><ConsultCTA /><FAQ /><Contact /><InstagramGrid /><Legal /></main><Footer /><FloatingActions /></MotionConfig>
+  return <MotionConfig reducedMotion="user"><Loader /><ScrollProgress /><Navbar /><main><Hero /><About /><AdvertisementSection /><TrustStrip /><ServiceDiscovery /><Journey /><Why /><GoalSelector /><Calculator /><SipReference /><Learn /><ConsultCTA /><FAQ /><Contact /><InstagramGrid /><Legal /></main><Footer /><FloatingActions /></MotionConfig>
 }

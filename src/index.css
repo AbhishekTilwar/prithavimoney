@@ -29,6 +29,14 @@
 .finance-card { position: relative; isolation: isolate; overflow: hidden; }
 .finance-card::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.35) 48%, transparent 70%); transform: translateX(-120%); }
 .finance-card:hover::after { animation: shimmer 1s ease forwards; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.ticker-track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.rupee-watermark { position: absolute; pointer-events: none; user-select: none; font-family: 'Fraunces', Georgia, serif; line-height: 1; color: rgba(184,151,90,.09); }
+.gold-underline { background-image: linear-gradient(90deg, #d9c08f, #b8975a); background-repeat: no-repeat; background-size: 100% 6px; background-position: 0 92%; }
+.fin-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+.fin-card:hover { transform: translateY(-6px); border-color: rgba(184,151,90,.55); box-shadow: 0 2px 4px rgba(10,23,48,.05), 0 28px 48px -18px rgba(10,23,48,.25); }
 .ad-track { --cards-visible: 1; }
 @media (min-width: 768px) { .ad-track { --cards-visible: 2; } }
 @media (min-width: 1024px) { .ad-track { --cards-visible: 3; } }
@@ -37,6 +45,8 @@
 @media (prefers-reduced-motion: reduce) {
   .draw-line { animation: none; stroke-dashoffset: 0; }
   .float-slow, .pulse-ring { animation: none; }
+  .ticker-track { animation: none; }
+  .fin-card, .fin-card:hover { transition: none; transform: none; }
   .finance-card:hover::after { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
