@@ -1,10 +1,17 @@
 import { MessageCircle } from 'lucide-react'
 import { Instagram } from './BrandIcons'
-import { CONTACT, LINKS, NAV, ext } from '../lib/constants'
+import { CONTACT, LINKS, ext } from '../lib/constants'
 import { SERVICE_GROUPS, servicePath } from '../lib/services'
 import { Logo } from './Logo'
 
-const footerNav = NAV.filter((n) => ['Home', 'About', 'Services', 'FAQ', 'Contact'].includes(n.label))
+const footerNav = [
+  { label: 'Home', href: '/#home' },
+  { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Learn', href: '/learn' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/#contact' },
+]
 const socials = [
   { icon: Instagram, label: 'Instagram', href: LINKS.instagram },
   { icon: MessageCircle, label: 'WhatsApp', href: LINKS.whatsapp },
@@ -16,7 +23,7 @@ export function Footer() {
       <div className="container-x grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <Logo dark />
-          <p className="mt-4 max-w-xs">Helping you make more confident financial decisions.</p>
+          <p className="mt-4 max-w-xs font-medium text-gold-light">SIP | TAX | BROKING | INSURANCE</p>
         </div>
         <nav aria-label="Footer">
           <p className="text-xs font-semibold uppercase tracking-widest text-gold-light">Navigate</p>

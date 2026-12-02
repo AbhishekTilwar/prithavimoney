@@ -1,35 +1,20 @@
-import { ArrowRight, BriefcaseBusiness, Building2, ShieldCheck } from 'lucide-react'
+import { ArrowRight, BriefcaseBusiness, Building2, ChevronDown, Home, Landmark, ShieldCheck, WalletCards } from 'lucide-react'
+import { useState } from 'react'
+import type { Service } from '../lib/services'
 import { SERVICE_GROUPS, servicePath } from '../lib/services'
-import { Reveal } from './Reveal'
+import { Reveal, SectionHeading } from './Reveal'
 
 const icons = { 'Tax and GST': BriefcaseBusiness, 'Business and NRI': Building2, 'Invest and Insure': ShieldCheck }
+const extraServices: Service[] = [
+  { slug: 'pvt-ltd-company-formation', title: 'Pvt. Ltd. Company Formation', category: 'Business and NRI', icon: Building2, summary: 'Set up your company with a clear formation and compliance path.', who: 'Founders and businesses', documents: [], steps: [], faqs: [] },
+  { slug: 'roc-compliance', title: 'ROC Compliance', category: 'Business and NRI', icon: BriefcaseBusiness, summary: 'Stay on top of recurring company filings and statutory obligations.', who: 'Companies and LLPs', documents: [], steps: [], faqs: [] },
+  { slug: 'uk-us-taxation', title: 'UK & US Taxation', category: 'Business and NRI', icon: Landmark, summary: 'Coordinate UK and US tax support for individuals and NRIs.', who: 'NRIs and cross-border clients', documents: [], steps: [], faqs: [] },
+  { slug: 'home-loans', title: 'Home Loans', category: 'Invest and Insure', icon: Home, summary: 'Understand eligibility and coordinate home loan options.', who: 'Home buyers', documents: [], steps: [], faqs: [] },
+  { slug: 'other-loans', title: 'Other Loans', category: 'Invest and Insure', icon: WalletCards, summary: 'Explore borrowing options with document and application guidance.', who: 'Borrowers', documents: [], steps: [], faqs: [] },
+]
+const groups = SERVICE_GROUPS.map((group) => ({ ...group, services: [...group.services, ...extraServices.filter((service) => service.category === group.title)] }))
 
 export function ServiceDiscovery() {
-  return (
-    <section className="section bg-ivory-100">
-      <div className="container-x">
-        <Reveal>
-          <p className="eyebrow">Find your next step</p>
-          <h2 className="h2 mt-4">Everything you need, organized simply.</h2>
-          <p className="lead mt-5 max-w-2xl">Explore our three service groups or jump directly to a dedicated service page.</p>
-        </Reveal>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {SERVICE_GROUPS.map((group, i) => {
-            const Icon = icons[group.title]
-            return (
-              <Reveal key={group.title} delay={i * 0.08}>
-                <div className="fin-card relative h-full rounded-3xl border border-navy-900/[0.07] bg-white p-6 pt-7 shadow-soft">
-                  <span aria-hidden className="absolute inset-x-6 top-0 h-1 rounded-b-full bg-gradient-to-r from-emerald-rich via-gold to-gold-light" />
-                  <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-900 text-gold-light"><Icon className="h-5 w-5" /></span><h3 className="font-serif text-xl text-navy-900">{group.title}</h3></div>
-                  <ul className="mt-5 space-y-2">
-                    {group.services.map((service) => <li key={service.slug}><a href={servicePath(service.slug)} className="group flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm text-ink/75 hover:bg-emerald-soft hover:text-emerald-deep">{service.title}<ArrowRight className="h-4 w-4 opacity-50 transition-transform group-hover:translate-x-1" /></a></li>)}
-                  </ul>
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
-      </div>
-    </section>
-  )
+  const [active, setActive] = useState(groups[0].services[0])
+  return <section id="services" className="section bg-ivory-100"><div className="container-x"><SectionHeading eyebrow="Services" title="One roof for the work that keeps your finances moving." intro="Choose a service to see the next step. On desktop, navigation stays beside the details; on mobile, it becomes a compact selector." /><div className="mt-12 grid gap-8 lg:grid-cols-[280px_1fr]"><aside className="h-fit rounded-3xl border border-navy-900/[0.07] bg-white p-3 shadow-soft lg:sticky lg:top-24"><p className="px-3 pb-3 text-xs font-semibold uppercase tracking-widest text-emerald-deep">Explore services</p>{groups.map((group) => { const Icon = icons[group.title]; return <div key={group.title} className="border-t border-navy-900/10 py-2"><p className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-navy-900"><Icon className="h-4 w-4 text-gold" />{group.title}</p><div className="space-y-1">{group.services.map((service) => <button key={service.slug} type="button" onClick={() => setActive(service)} className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition ${active.slug === service.slug ? 'bg-navy-900 font-medium text-ivory' : 'text-ink/70 hover:bg-emerald-soft hover:text-emerald-deep'}`}>{service.title}<ChevronDown className="h-3.5 w-3.5 -rotate-90 opacity-50" /></button>)}</div></div> })}</aside><Reveal key={active.slug} className="rounded-[2rem] bg-navy-900 p-8 text-ivory shadow-lift sm:p-12"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-navy-900"><active.icon className="h-6 w-6" /></div><p className="mt-8 text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">{active.category}</p><h3 className="mt-3 font-serif text-4xl text-ivory">{active.title}</h3><p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/70">{active.summary}</p><div className="mt-9 flex flex-wrap gap-3"><a href={servicePath(active.slug)} className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-navy-900">View service <ArrowRight className="h-4 w-4" /></a><a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-ivory hover:bg-white/10">Talk to us</a></div></Reveal></div></div></section>
 }

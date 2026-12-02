@@ -1,0 +1,10 @@
+{
+  "sectionTitle": "Follow Us on Instagram",
+  "sectionSubtitle": "Financial knowledge, investment insights and tax updates.",
+  "profileUrl": "https://www.instagram.com/prithavi_money/",
+  "videos": [
+    { "id": "video-1", "title": "Investment Tips", "url": "", "active": false },
+    { "id": "video-2", "title": "Tax Updates", "url": "", "active": false },
+    { "id": "video-3", "title": "SIP Knowledge", "url": "", "active": false }
+  ]
+}

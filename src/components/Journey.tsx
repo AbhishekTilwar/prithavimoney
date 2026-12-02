@@ -17,7 +17,7 @@ export function Journey() {
       <div aria-hidden className="finance-grid absolute inset-0" />
       <div aria-hidden className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-emerald-deep/20 blur-[110px]" />
       <div className="container-x relative">
-        <SectionHeading dark eyebrow="Our Process" title="Your Journey. Our Guidance." intro="Five steps, each building on the last." />
+        <SectionHeading dark eyebrow="How We Work" title="Clear ownership from first conversation to next step." intro="We take responsibility for making the process understandable and dependable." />
         <ol className="relative mt-14 grid gap-10 lg:grid-cols-5 lg:items-stretch lg:gap-4">
           <span aria-hidden className="absolute bottom-3 left-[19px] top-3 w-px bg-gradient-to-b from-gold/60 to-gold/10 lg:hidden" />
           {steps.map((s, i) => (

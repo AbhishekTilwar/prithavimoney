@@ -1,54 +1,43 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Play } from 'lucide-react'
 import { Instagram } from './BrandIcons'
-import { LINKS, ext, CONTACT } from '../lib/constants'
-import { GraphMotif } from './GraphMotif'
+import { LINKS, ext } from '../lib/constants'
+import instagramConfig from '../config/instagram.json'
 import { Reveal } from './Reveal'
 
-/** Reusable tile. Replace `image`/`href` with real post data once a feed is connected. */
-export interface InstaPost { id: string; caption: string; image?: string; href?: string; tone: 'navy' | 'emerald' | 'gold' | 'ivory' }
+type Video = { id: string; title: string; url: string; active: boolean }
+const videos = (instagramConfig.videos as Video[]).filter((video) => video.active && video.url)
 
-const tones: Record<InstaPost['tone'], string> = {
-  navy: 'bg-navy-900 text-ivory',
-  emerald: 'bg-emerald-deep text-ivory',
-  gold: 'bg-gold-soft text-navy-900',
-  ivory: 'bg-white text-navy-900 border border-navy-900/10',
+function isInstagramUrl(url: string) {
+  try { return new URL(url).hostname.includes('instagram.com') } catch { return false }
 }
 
-// Placeholder tiles — not real posts.
-export const placeholderPosts: InstaPost[] = [
-  { id: '1', caption: 'Start small. Stay consistent.', tone: 'navy' },
-  { id: '2', caption: 'Your goals, your plan.', tone: 'gold' },
-  { id: '3', caption: 'Clarity over complexity.', tone: 'emerald' },
-  { id: '4', caption: 'Think long term.', tone: 'ivory' },
-  { id: '5', caption: 'Plan. Act. Review.', tone: 'emerald' },
-  { id: '6', caption: 'Money with purpose.', tone: 'navy' },
-]
-
-export function InstagramGrid({ posts = placeholderPosts }: { posts?: InstaPost[] }) {
+export function InstagramGrid() {
+  const profileUrl = instagramConfig.profileUrl || LINKS.instagram
   return (
-    <section className="section bg-ivory-100">
+    <section className="section bg-ivory-100" aria-labelledby="instagram-heading">
       <div className="container-x">
         <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow">Instagram</p>
-            <h2 className="h2 mt-4">Follow {CONTACT.instagramHandle}</h2>
+            <h2 id="instagram-heading" className="h2 mt-4">{instagramConfig.sectionTitle}</h2>
+            <p className="lead mt-4 max-w-xl">{instagramConfig.sectionSubtitle}</p>
           </div>
-          <a href={LINKS.instagram} {...ext} className="inline-flex items-center gap-2 font-medium text-emerald-deep hover:underline">
-            View Instagram <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
+          <a href={profileUrl} {...ext} className="inline-flex items-center gap-2 font-medium text-emerald-deep hover:underline">Visit profile <ArrowRight className="h-4 w-4" aria-hidden /></a>
         </Reveal>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
-          {posts.map((p) => (
-            <li key={p.id}>
-              <a href={p.href ?? LINKS.instagram} {...ext} aria-label={`Open Instagram: ${p.caption}`} className={`group relative flex aspect-square flex-col justify-between overflow-hidden rounded-2xl p-4 transition-transform hover:-translate-y-1 ${tones[p.tone]}`}>
-                {p.image && <img src={p.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
-                <Instagram className="relative h-4 w-4 opacity-70" aria-hidden />
-                <p className="relative font-serif text-[15px] leading-snug">{p.caption}</p>
-                {!p.image && <GraphMotif className="absolute inset-x-0 bottom-0 h-10 w-full opacity-30" stroke="currentColor" />}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {videos.length > 0 ? (
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {videos.map((video) => (
+              <li key={video.id}>
+                <a href={isInstagramUrl(video.url) ? video.url : profileUrl} {...ext} className="group flex min-h-48 flex-col justify-between rounded-3xl border border-navy-900/[0.07] bg-white p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-lift">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep"><Play className="h-5 w-5 fill-current" aria-hidden /></span>
+                  <span><span className="block text-xs uppercase tracking-widest text-ink/50">Reel</span><span className="mt-2 block font-serif text-2xl text-navy-900">{video.title}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-10 rounded-3xl border border-dashed border-navy-900/15 bg-white p-8 text-center shadow-soft"><Instagram className="mx-auto h-8 w-8 text-emerald-deep" aria-hidden /><p className="mt-4 font-serif text-2xl text-navy-900">New insights are on the way.</p><p className="mt-2 text-sm text-ink/65">Add active reel URLs to <code className="rounded bg-ivory-100 px-1.5 py-0.5">src/config/instagram.json</code> to display them here.</p></div>
+        )}
       </div>
     </section>
   )
