@@ -4,11 +4,12 @@ import { About } from './components/About'
 import { AdvertisementSection } from './components/AdvertisementSection'
 import { Calculator } from './components/Calculator'
 import { Contact } from './components/Contact'
-import { ConsultCTA } from './components/ConsultCTA'
+import { ConsultationForm } from './components/ConsultationForm'
+import { Admin } from './components/Admin'
+import { Login } from './components/Login'
 import { FAQ } from './components/FAQ'
 import { FloatingActions } from './components/FloatingActions'
 import { Footer } from './components/Footer'
-import { GoalSelector } from './components/GoalSelector'
 import { Hero } from './components/Hero'
 import { InstagramGrid } from './components/InstagramGrid'
 import { Learn } from './components/Learn'
@@ -20,7 +21,6 @@ import { ServicePage } from './components/ServicePage'
 import { ServiceDiscovery } from './components/ServiceDiscovery'
 import { SipReference } from './components/SipReference'
 import { TrustStrip } from './components/TrustStrip'
-import { Why } from './components/Why'
 import { serviceForPath } from './lib/services'
 
 function StaticPage({ title, children }: { title: string; children: ReactNode }) {
@@ -31,8 +31,11 @@ export default function App() {
   const path = window.location.pathname.replace(/\/$/, '') || '/'
   const service = serviceForPath(path)
   if (service) return <MotionConfig reducedMotion="user"><ServicePage service={service} /></MotionConfig>
+  if (path === '/login') return <Login />
+  if (path === '/admin') return <Admin />
+  if (path === '/consultation') return <MotionConfig reducedMotion="user"><Loader /><ScrollProgress /><Navbar /><main className="pt-20"><section className="section"><div className="container-x"><p className="eyebrow">Prithavi Money</p><h1 className="h2 mt-4">Book a consultation</h1><p className="lead mt-6 max-w-2xl">Tell us what you are planning, and we will help you find a clear next step.</p><div className="mt-10 max-w-3xl"><ConsultationForm /></div></div></section></main><Footer /><FloatingActions /></MotionConfig>
   if (path === '/faq') return <StaticPage title="Frequently Asked Questions"><FAQ /></StaticPage>
   if (path === '/illustrations') return <StaticPage title="Investment Illustrations"><p className="lead mt-6 max-w-2xl">Illustrations are informational examples only. Actual returns are market-linked, can vary, and are never guaranteed.</p><div className="mt-10"><Calculator /></div></StaticPage>
   if (path === '/learn') return <StaticPage title="Learn"><Learn /></StaticPage>
-  return <MotionConfig reducedMotion="user"><Loader /><ScrollProgress /><Navbar /><main><Hero /><TrustStrip /><About /><AdvertisementSection /><ServiceDiscovery /><Why /><GoalSelector /><Calculator /><SipReference /><ConsultCTA /><Contact /><InstagramGrid /><Legal /></main><Footer /><FloatingActions /></MotionConfig>
+  return <MotionConfig reducedMotion="user"><Loader /><ScrollProgress /><Navbar /><main><Hero /><TrustStrip /><About /><AdvertisementSection /><ServiceDiscovery /><SipReference /><Contact /><InstagramGrid /><Legal /></main><Footer /><FloatingActions /></MotionConfig>
 }

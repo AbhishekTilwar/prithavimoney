@@ -39,8 +39,8 @@ export function Button({ href, variant = 'primary', children, icon = 'arrow', cl
   )
 }
 
-export const ConsultButton = ({ children = 'Book a Free Consultation', ...p }: Partial<Props>) => (
-  <Button href={LINKS.consult} {...p}>{children}</Button>
+export const ConsultButton = ({ children = 'Book a Free Consultation', external = false, ...p }: Partial<Props>) => (
+  <Button href={LINKS.consult} external={external} {...p}>{children}</Button>
 )
 
 export const WhatsAppButton = ({ children = 'Chat on WhatsApp', ...p }: Partial<Props>) => (

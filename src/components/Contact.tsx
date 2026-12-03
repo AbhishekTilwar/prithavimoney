@@ -10,6 +10,7 @@ const rows = [
   { icon: Phone, label: 'Office Call', value: CONTACT.officePhoneDisplay, href: LINKS.callOffice, external: false },
   { icon: MessageCircle, label: 'Office WhatsApp', value: CONTACT.officePhoneDisplay, href: LINKS.whatsappOffice, external: true },
   { icon: Instagram, label: 'Instagram', value: CONTACT.instagramHandle, href: LINKS.instagram, external: true },
+  { icon: MapPin, label: 'Email', value: CONTACT.email, href: LINKS.email, external: false },
 ]
 
 export function Contact() {

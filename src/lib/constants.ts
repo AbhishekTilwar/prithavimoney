@@ -1,6 +1,6 @@
 export const LINKS = {
-  consult:
-    'https://docs.google.com/forms/d/e/1FAIpQLSf36TbFSdfWdQyvyQRXRLb8gM6a4WIlsS2iLDue7bsd5DUkBg/viewform?usp=sf_link',
+  consult: '/consultation',
+  email: 'mailto:prithavitrivedi223@gmail.com',
   whatsapp: 'https://wa.me/919028339548',
   whatsappOffice: 'https://wa.me/919373733529',
   call: 'tel:+919028339548',
@@ -19,6 +19,7 @@ export const CONTACT = {
   officePhoneDisplay: '+91 93737 33529',
   instagramHandle: '@prithavi_money',
   hours: 'Mon–Sun: 9:00 AM – 10:00 PM',
+  email: 'prithavitrivedi223@gmail.com',
   addressLines: [
     'Subhash Tekdi, behind Takshisila Vidyalay,',
     'Bharatnagar, Kailash Colony,',

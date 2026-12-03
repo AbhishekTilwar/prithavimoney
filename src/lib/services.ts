@@ -47,6 +47,14 @@ export const SERVICE_GROUPS: { title: ServiceCategory; description: string; serv
   },
 ]
 
-export const ALL_SERVICES = SERVICE_GROUPS.flatMap((group) => group.services)
+export const EXTRA_SERVICES: Service[] = [
+  { slug: 'pvt-ltd-company-formation', title: 'Pvt. Ltd. Company Formation', icon: Building2, category: 'Business and NRI', summary: 'Set up your company with a clear formation and compliance path.', who: 'Founders and businesses', documents: [], steps: [], faqs: [] },
+  { slug: 'roc-compliance', title: 'ROC Compliance', icon: FileCheck2, category: 'Business and NRI', summary: 'Stay on top of recurring company filings and statutory obligations.', who: 'Companies and LLPs', documents: [], steps: [], faqs: [] },
+  { slug: 'uk-us-taxation', title: 'UK & US Taxation', icon: Landmark, category: 'Business and NRI', summary: 'Coordinate UK and US tax support for individuals and NRIs.', who: 'NRIs and cross-border clients', documents: [], steps: [], faqs: [] },
+  { slug: 'home-loans', title: 'Home Loans', icon: Home, category: 'Invest and Insure', summary: 'Understand eligibility and coordinate home loan options.', who: 'Home buyers', documents: [], steps: [], faqs: [] },
+  { slug: 'other-loans', title: 'Other Loans', icon: WalletCards, category: 'Invest and Insure', summary: 'Explore borrowing options with document and application guidance.', who: 'Borrowers', documents: [], steps: [], faqs: [] },
+]
+
+export const ALL_SERVICES = [...SERVICE_GROUPS.flatMap((group) => group.services), ...EXTRA_SERVICES]
 export const servicePath = (slug: string) => `/services/${slug}`
 export const serviceForPath = (pathname: string) => ALL_SERVICES.find((service) => pathname === servicePath(service.slug))

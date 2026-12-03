@@ -1,20 +1,56 @@
-import { ArrowRight, BriefcaseBusiness, Building2, ChevronDown, Home, Landmark, ShieldCheck, WalletCards } from 'lucide-react'
-import { useState } from 'react'
-import type { Service } from '../lib/services'
-import { SERVICE_GROUPS, servicePath } from '../lib/services'
+import { ArrowRight, Building2, FileCheck2, Landmark, LineChart } from 'lucide-react'
+import { SERVICE_GROUPS } from '../lib/services'
 import { Reveal, SectionHeading } from './Reveal'
 
-const icons = { 'Tax and GST': BriefcaseBusiness, 'Business and NRI': Building2, 'Invest and Insure': ShieldCheck }
-const extraServices: Service[] = [
-  { slug: 'pvt-ltd-company-formation', title: 'Pvt. Ltd. Company Formation', category: 'Business and NRI', icon: Building2, summary: 'Set up your company with a clear formation and compliance path.', who: 'Founders and businesses', documents: [], steps: [], faqs: [] },
-  { slug: 'roc-compliance', title: 'ROC Compliance', category: 'Business and NRI', icon: BriefcaseBusiness, summary: 'Stay on top of recurring company filings and statutory obligations.', who: 'Companies and LLPs', documents: [], steps: [], faqs: [] },
-  { slug: 'uk-us-taxation', title: 'UK & US Taxation', category: 'Business and NRI', icon: Landmark, summary: 'Coordinate UK and US tax support for individuals and NRIs.', who: 'NRIs and cross-border clients', documents: [], steps: [], faqs: [] },
-  { slug: 'home-loans', title: 'Home Loans', category: 'Invest and Insure', icon: Home, summary: 'Understand eligibility and coordinate home loan options.', who: 'Home buyers', documents: [], steps: [], faqs: [] },
-  { slug: 'other-loans', title: 'Other Loans', category: 'Invest and Insure', icon: WalletCards, summary: 'Explore borrowing options with document and application guidance.', who: 'Borrowers', documents: [], steps: [], faqs: [] },
+const categoryMeta = {
+  'Tax and GST': { label: 'Tax & GST', icon: FileCheck2, description: 'Clear support for filing, registrations and compliance.' },
+  Business: { label: 'Business Services', icon: Building2, description: 'Practical support for companies, audits and property decisions.' },
+  NRI: { label: 'NRI Services', icon: Landmark, description: 'Cross-border tax coordination and guidance for NRIs.' },
+  'Invest and Insure': { label: 'Investments & Protection', icon: LineChart, description: 'Build, protect and finance the life you are planning.' },
+} as const
+
+type Category = keyof typeof categoryMeta
+
+const groups = [
+  { key: 'Tax and GST' as Category, services: SERVICE_GROUPS[0].services },
+  { key: 'Business' as Category, services: [
+    ...SERVICE_GROUPS[1].services,
+    { ...SERVICE_GROUPS[1].services[0], slug: 'pvt-ltd-company-formation', title: 'Pvt. Ltd. Company Formation', summary: 'Set up your company with a clear formation and compliance path.' },
+    { ...SERVICE_GROUPS[1].services[0], slug: 'roc-compliance', title: 'ROC Compliance', summary: 'Stay on top of recurring company filings and statutory obligations.' },
+  ] },
+  { key: 'NRI' as Category, services: [
+    { ...SERVICE_GROUPS[1].services[0], slug: 'uk-us-taxation', title: 'UK & US Taxation', summary: 'Coordinate UK and US tax support for individuals and NRIs.' },
+  ] },
+  { key: 'Invest and Insure' as Category, services: SERVICE_GROUPS[2].services },
 ]
-const groups = SERVICE_GROUPS.map((group) => ({ ...group, services: [...group.services, ...extraServices.filter((service) => service.category === group.title)] }))
 
 export function ServiceDiscovery() {
-  const [active, setActive] = useState(groups[0].services[0])
-  return <section id="services" className="section bg-ivory-100"><div className="container-x"><SectionHeading eyebrow="Services" title="One roof for the work that keeps your finances moving." intro="Choose a service to see the next step. On desktop, navigation stays beside the details; on mobile, it becomes a compact selector." /><div className="mt-12 grid gap-8 lg:grid-cols-[280px_1fr]"><aside className="h-fit rounded-3xl border border-navy-900/[0.07] bg-white p-3 shadow-soft lg:sticky lg:top-24"><p className="px-3 pb-3 text-xs font-semibold uppercase tracking-widest text-emerald-deep">Explore services</p>{groups.map((group) => { const Icon = icons[group.title]; return <div key={group.title} className="border-t border-navy-900/10 py-2"><p className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-navy-900"><Icon className="h-4 w-4 text-gold" />{group.title}</p><div className="space-y-1">{group.services.map((service) => <button key={service.slug} type="button" onClick={() => setActive(service)} className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition ${active.slug === service.slug ? 'bg-navy-900 font-medium text-ivory' : 'text-ink/70 hover:bg-emerald-soft hover:text-emerald-deep'}`}>{service.title}<ChevronDown className="h-3.5 w-3.5 -rotate-90 opacity-50" /></button>)}</div></div> })}</aside><Reveal key={active.slug} className="rounded-[2rem] bg-navy-900 p-8 text-ivory shadow-lift sm:p-12"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-navy-900"><active.icon className="h-6 w-6" /></div><p className="mt-8 text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">{active.category}</p><h3 className="mt-3 font-serif text-4xl text-ivory">{active.title}</h3><p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/70">{active.summary}</p><div className="mt-9 flex flex-wrap gap-3"><a href={servicePath(active.slug)} className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-navy-900">View service <ArrowRight className="h-4 w-4" /></a><a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-ivory hover:bg-white/10">Talk to us</a></div></Reveal></div></div></section>
+  return (
+    <section id="services" className="section bg-ivory-100">
+      <div className="container-x">
+        <SectionHeading eyebrow="Our services" title="Support for every important money decision." intro="Explore our services by category. Every card connects you directly with the consultation team." />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          {groups.map(({ key, services }, groupIndex) => {
+            const meta = categoryMeta[key]
+            const Icon = meta.icon
+            return (
+              <Reveal key={key} delay={groupIndex * 0.06} className="h-full">
+                <article className="flex h-full flex-col rounded-[2rem] border border-navy-900/[0.08] bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift sm:p-8">
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep"><Icon className="h-6 w-6" aria-hidden /></span>
+                    <div><p className="eyebrow">Category {groupIndex + 1}</p><h3 className="mt-1 font-serif text-2xl text-navy-900">{meta.label}</h3></div>
+                  </div>
+                  <p className="mt-5 text-sm leading-relaxed text-ink/65">{meta.description}</p>
+                  <ul className="mt-6 grid gap-2.5">
+                    {services.map((service) => <li key={service.slug}><a href="/consultation" className="group flex items-center justify-between gap-3 rounded-xl border border-navy-900/[0.07] px-4 py-3 text-sm font-medium text-navy-900 transition hover:border-emerald-deep/30 hover:bg-emerald-soft"><span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-emerald-deep transition-transform group-hover:translate-x-1" aria-hidden /></a></li>)}
+                  </ul>
+                  <a href="/consultation" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-emerald-deep hover:underline">Book a consultation <ArrowRight className="h-4 w-4" aria-hidden /></a>
+                </article>
+              </Reveal>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
 }
