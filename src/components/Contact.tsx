@@ -9,11 +9,11 @@ const contactActions = [
 ]
 
 export function Contact() {
-  return <section id="contact" className="section">
+  return <section id="contact" className="section pb-36 sm:pb-24">
     <div className="container-x">
       <div className="mb-6 sm:mb-10"><SectionHeading eyebrow="Contact" title="Let’s start a conversation." intro="Choose the way that works for you. We’re here to help you find a clear next step." /></div>
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-[.9fr_1.1fr]">
-        <Reveal direction="left" className="h-full">
+        <Reveal className="h-full">
           <div className="h-full overflow-hidden rounded-[2rem] bg-navy-900 text-ivory">
             <div className="p-5 sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-light">Visit our office</p>
@@ -25,7 +25,7 @@ export function Contact() {
             <iframe title="Prithavi Money office location map" src="https://www.google.com/maps?q=Subhash%20Tekdi%2C%20behind%20Takshisila%20Vidyalay%2C%20Bharatnagar%2C%20Kailash%20Colony%2C%20Ulhasnagar%2C%20Maharashtra%20421004&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-40 w-full border-0 sm:h-60" />
           </div>
         </Reveal>
-        <Reveal delay={0.1} direction="right" className="h-full">
+        <Reveal delay={0.1} className="h-full">
           <div className="flex h-full flex-col rounded-[2rem] border border-navy-900/10 bg-white p-5 shadow-soft sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Talk to our team</p>
             <p className="mt-2 text-sm leading-relaxed text-ink/60">Pick whichever is easiest. We usually reply the same day.</p>
@@ -54,7 +54,7 @@ export function Contact() {
               </a>
             </div>
 
-<div className="mt-auto pt-5">
+            <div className="mt-auto pt-5">
               <a href={LINKS.consult} className="btn-shine flex min-h-12 items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-navy-900 transition hover:bg-gold-light">Book a consultation</a>
             </div>
           </div>

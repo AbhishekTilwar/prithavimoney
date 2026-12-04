@@ -25,10 +25,10 @@ export function FloatingActions() {
       </AnimatePresence>
     </div>
 
-    <motion.div initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: introOffset + 0.8, duration: 0.6, ease: EASE }} className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/10 bg-ivory/95 p-3 backdrop-blur-lg lg:hidden" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
-      <div className="mx-auto grid max-w-lg grid-cols-[.8fr_1.2fr] gap-3">
-        <a href={LINKS.whatsapp} {...ext} className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-emerald-deep/20 bg-white px-3 text-sm font-semibold text-emerald-deep transition active:scale-95"><MessageCircle className="h-4 w-4" aria-hidden />WhatsApp</a>
-        <a href={LINKS.consult} className="btn-shine flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy-900 px-4 text-sm font-semibold text-ivory transition active:scale-95"><CalendarDays className="h-4 w-4" aria-hidden />Book a consultation</a>
+    <motion.div initial={{ y: '110%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: introOffset + 0.8, duration: 0.6, ease: EASE }} className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))] lg:hidden">
+      <div className="pointer-events-auto mx-auto grid max-w-md grid-cols-[.78fr_1.22fr] gap-2.5">
+        <a href={LINKS.whatsapp} {...ext} className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-emerald-deep/20 bg-white/90 px-3 text-sm font-semibold text-emerald-deep shadow-[0_8px_24px_rgba(10,23,48,.12)] backdrop-blur-md transition active:scale-95"><MessageCircle className="h-4 w-4" aria-hidden />WhatsApp</a>
+        <a href={LINKS.consult} className="btn-shine flex min-h-12 items-center justify-center gap-2 rounded-full bg-navy-900 px-4 text-sm font-semibold text-ivory shadow-[0_8px_24px_rgba(10,23,48,.2)] transition active:scale-95"><CalendarDays className="h-4 w-4" aria-hidden />Book a consultation</a>
       </div>
     </motion.div>
     <AnimatePresence>

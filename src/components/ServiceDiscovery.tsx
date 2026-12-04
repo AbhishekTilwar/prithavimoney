@@ -1,5 +1,5 @@
 import { ArrowRight, Building2, FileCheck2, Landmark, LineChart } from 'lucide-react'
-import { SERVICE_GROUPS } from '../lib/services'
+import { SERVICE_GROUPS, servicePath } from '../lib/services'
 import { motion } from 'framer-motion'
 import { GlowCard, Reveal, SectionHeading } from './Reveal'
 
@@ -43,7 +43,7 @@ export function ServiceDiscovery() {
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-ink/65">{meta.description}</p>
                   <ul className="mt-5 grid gap-2 sm:mt-6 sm:gap-2.5">
-                    {services.map((service, i) => <motion.li key={service.slug} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}><a href="/consultation" className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-navy-900/[0.07] px-4 py-3 text-sm font-medium text-navy-900 transition hover:border-emerald-deep/30 hover:bg-emerald-soft"><span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-emerald-deep transition-transform group-hover:translate-x-1" aria-hidden /></a></motion.li>)}
+                    {services.map((service, i) => <motion.li key={service.slug} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}><a href={servicePath(service.slug)} className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-navy-900/[0.07] px-4 py-3 text-sm font-medium text-navy-900 transition hover:border-emerald-deep/30 hover:bg-emerald-soft"><span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-emerald-deep transition-transform group-hover:translate-x-1" aria-hidden /></a></motion.li>)}
                   </ul>
                   <a href="/consultation" className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-emerald-deep hover:underline">Book a consultation <ArrowRight className="h-4 w-4" aria-hidden /></a>
                 </GlowCard>
