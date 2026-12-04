@@ -1,33 +1,104 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useCallback, useEffect, useState } from 'react'
+import { INTRO_MODE, NAV_KEY, SPLASH_MS } from '../lib/intro'
 import { Monogram } from './Logo'
 
-const LOADER_KEY = 'prithavi-money-loader-seen'
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
+const EASE_SLIDE = [0.76, 0, 0.24, 1] as const
+
+/** Locks page scroll while an overlay is on screen. */
+function useScrollLock(active: boolean) {
+  useEffect(() => {
+    if (!active) return
+    const html = document.documentElement
+    const previous = html.style.overflow
+    html.style.overflow = 'hidden'
+    return () => { html.style.overflow = previous }
+  }, [active])
+}
+
+/** Intercepts internal link clicks so the page can be covered by a curtain before navigating. */
+function useRouteCurtain(onLeave: () => void) {
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const anchor = (event.target as Element | null)?.closest?.('a')
+      if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return
+      let url: URL
+      try { url = new URL(anchor.href, window.location.href) } catch { return }
+      if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return
+      const here = window.location
+      const normalise = (p: string) => p.replace(/\/$/, '') || '/'
+      // Same page (hash jump or no-op): let the browser scroll natively.
+      if (normalise(url.pathname) === normalise(here.pathname) && url.search === here.search) return
+      event.preventDefault()
+      onLeave()
+      window.setTimeout(() => {
+        try { sessionStorage.setItem(NAV_KEY, '1') } catch { /* navigation still works without the flag */ }
+        window.location.assign(url.href)
+      }, 520)
+    }
+    // If the page is restored from the back/forward cache, make sure no curtain is left covering it.
+    const onShow = (event: PageTransitionEvent) => { if (event.persisted) window.location.reload() }
+    document.addEventListener('click', onClick)
+    window.addEventListener('pageshow', onShow)
+    return () => { document.removeEventListener('click', onClick); window.removeEventListener('pageshow', onShow) }
+  }, [onLeave])
+}
+
+function Splash({ onDone }: { onDone: () => void }) {
+  useEffect(() => {
+    const timer = window.setTimeout(onDone, SPLASH_MS)
+    return () => window.clearTimeout(timer)
+  }, [onDone])
+
+  return (
+    <motion.div role="status" aria-label="Loading Prithavi Money" onClick={onDone} className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.5, ease: 'easeInOut' } }}>
+      <div aria-hidden className="finance-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(circle_at_center,#000,transparent_65%)]" />
+      <motion.div aria-hidden className="absolute h-72 w-72 rounded-full bg-emerald-deep/30 blur-[90px]" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: EASE_OUT }} />
+      <motion.div className="relative flex h-36 w-36 items-center justify-center" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ scale: 1.12, transition: { duration: 0.5, ease: 'easeIn' } }} transition={{ duration: 0.7, ease: EASE_OUT }}>
+        <svg aria-hidden viewBox="0 0 144 144" className="absolute inset-0 -rotate-90">
+          <circle cx="72" cy="72" r="68" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="1" />
+          <motion.circle cx="72" cy="72" r="68" fill="none" stroke="#d9c08f" strokeWidth="1.5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: SPLASH_MS / 1000 - 0.2, ease: 'easeInOut' }} />
+        </svg>
+        <motion.span initial={{ rotate: -10 }} animate={{ rotate: 0 }} transition={{ duration: 0.8, ease: EASE_OUT }}><Monogram className="h-20 w-20" tile /></motion.span>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+/** Navy sheet that lifts away when arriving from another page (and covers the page when leaving). */
+function Curtain({ onDone }: { onDone: () => void }) {
+  useEffect(() => { const timer = window.setTimeout(onDone, 650); return () => window.clearTimeout(timer) }, [onDone])
+  return (
+    <motion.div aria-hidden className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950" initial={{ y: 0 }} animate={{ y: 0 }} exit={{ y: '-100%', transition: { duration: 0.65, ease: EASE_SLIDE, delay: 0.1 } }}>
+      <motion.span initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }}><Monogram className="h-14 w-14" tile /></motion.span>
+    </motion.div>
+  )
+}
 
 export function Loader() {
-  const reducedMotion = useReducedMotion()
-  const [show, setShow] = useState(false)
-  const [ready, setReady] = useState(false)
+  const [mode, setMode] = useState<'full' | 'curtain' | null>(INTRO_MODE === 'none' ? null : INTRO_MODE)
+  const [leaving, setLeaving] = useState(false)
+  const finish = useCallback(() => setMode(null), [])
+  const leave = useCallback(() => setLeaving(true), [])
 
-  useEffect(() => {
-    let seen = false
-    try { seen = sessionStorage.getItem(LOADER_KEY) === '1' } catch { /* session storage may be unavailable */ }
-    if (seen) { setReady(true); return }
-    setShow(true)
-    setReady(true)
-    const timer = window.setTimeout(() => setShow(false), reducedMotion ? 80 : 850)
-    return () => window.clearTimeout(timer)
-  }, [reducedMotion])
+  useScrollLock(mode === 'full' || leaving)
+  useRouteCurtain(leave)
 
-  const dismiss = () => { try { sessionStorage.setItem(LOADER_KEY, '1') } catch { /* continue without persistence */ } setShow(false) }
-  if (!ready) return null
-
-  return <AnimatePresence>{show && <motion.div role="status" aria-label="Loading Prithavi Money" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .35 }} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-navy-950 px-6 text-center">
-    <div aria-hidden className="absolute inset-0 finance-grid opacity-40" /><div aria-hidden className="pulse-ring absolute h-56 w-56 rounded-full border border-gold/20" />
-    <motion.div initial={reducedMotion ? false : { scale: .85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: .5 }} className="relative"><Monogram className="h-20 w-20" tile /></motion.div>
-    <motion.p initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reducedMotion ? 0 : .15 }} className="relative mt-5 font-serif text-3xl text-ivory">Prithavi<span className="text-gold"> Money</span></motion.p>
-    <p className="relative mt-3 max-w-xs text-sm leading-relaxed text-ivory/60">All your financial services under one roof. No “dekhte hain” culture.</p>
-    {!reducedMotion && <div className="relative mt-6 h-1 w-40 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full bg-gold" initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: .75, ease: 'easeInOut' }} /></div>}
-    <button type="button" onClick={dismiss} className="relative mt-8 min-h-11 rounded-full border border-white/20 px-5 py-2 text-sm text-ivory/75 transition hover:border-gold-light hover:text-gold-light">Skip intro</button>
-  </motion.div>}</AnimatePresence>
+  return (
+    <>
+      <AnimatePresence>
+        {mode === 'full' && <Splash key="splash" onDone={finish} />}
+        {mode === 'curtain' && <Curtain key="curtain" onDone={finish} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {leaving && (
+          <motion.div key="leaving" aria-hidden className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-950" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.5, ease: EASE_SLIDE }}>
+            <motion.span initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25, duration: 0.3 }}><Monogram className="h-14 w-14" tile /></motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
 }

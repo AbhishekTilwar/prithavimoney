@@ -26,9 +26,10 @@ export function Button({ href, variant = 'primary', children, icon = 'arrow', cl
     <motion.a
       href={href}
       {...(external ? ext : {})}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.98 }}
-      className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors ${styles[variant]} ${className}`}
+      whileHover={{ y: -3, scale: 1.02 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+      className={`btn-shine group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-medium transition-colors ${styles[variant]} ${className}`}
     >
       {icon === 'whatsapp' && <MessageCircle className="h-4 w-4" aria-hidden />}
       {children}

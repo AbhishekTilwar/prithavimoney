@@ -3,17 +3,18 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-ivory font-sans text-ink antialiased; overflow-x: hidden; }
   h1, h2, h3 { @apply font-serif tracking-tight; }
   :focus-visible { outline: 2px solid #13805f; outline-offset: 3px; border-radius: 6px; }
   .on-dark :focus-visible { outline-color: #d9c08f; }
+  ::selection { background: #d9c08f; color: #0a1730; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .section { @apply py-20 sm:py-28; }
+  .section { @apply py-14 sm:py-20 lg:py-28; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-emerald-deep; }
   .h2 { @apply font-serif text-3xl leading-[1.12] text-navy-900 sm:text-4xl lg:text-[2.75rem]; }
   .lead { @apply text-base leading-relaxed text-ink/70 sm:text-lg; }
@@ -51,7 +52,36 @@
   .fin-card, .fin-card:hover { transition: none; transform: none; }
   .finance-card:hover::after { animation: none; }
 }
+
+/* ---- Motion & polish ---- */
+@keyframes shine { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+.text-shimmer { background-image: linear-gradient(100deg, #b8975a 10%, #f3ead7 35%, #d9c08f 50%, #b8975a 75%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+@keyframes rise { 0% { transform: translateY(0) scale(.8); opacity: 0; } 15% { opacity: .55; } 100% { transform: translateY(-420px) scale(1.15); opacity: 0; } }
+.rise-particle { position: absolute; bottom: 0; font-family: 'Fraunces', Georgia, serif; color: rgba(217,192,143,.5); animation: rise 11s linear infinite; pointer-events: none; user-select: none; }
+@keyframes cue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+.scroll-cue-dot { animation: cue 1.8s ease-in-out infinite; }
+@keyframes sweep { to { transform: translateX(220%); } }
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after { content: ''; position: absolute; inset: 0; z-index: -1; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-120%) skewX(-18deg); }
+.btn-shine:hover::after { animation: sweep .9s ease; }
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+.ping-soft::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: .5; z-index: -1; animation: ping-soft 2.4s cubic-bezier(0,0,.2,1) infinite; }
+.glow { position: relative; --mx: 50%; --my: 50%; }
+.glow::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(217,192,143,.22), transparent 60%); }
+.glow:hover::before { opacity: 1; }
+.nav-link { position: relative; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .6s cubic-bezier(.22,1,.36,1) both; }
+/* Mobile swipe row: horizontal scroll-snap on phones, normal grid from sm up (set columns with sm:grid-cols-*). */
+.snap-row { display: flex; gap: .875rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin-inline: -1.25rem; padding: .25rem 1.25rem 1rem; scroll-padding-inline: 1.25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.snap-row::-webkit-scrollbar { display: none; }
+.snap-row > * { flex: 0 0 var(--snap-w, 84%); min-width: 0; scroll-snap-align: start; }
+@media (min-width: 640px) { .snap-row { display: grid; gap: 1.25rem; overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none; } .snap-row > * { flex: none; } }
+.line-clamp-mobile-5 { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 640px) { .line-clamp-mobile-5 { display: block; overflow: visible; } }
 @media (prefers-reduced-motion: reduce) {
-  .draw-line { animation: none; stroke-dashoffset: 0; }
-  .float-slow { animation: none; }
+  .text-shimmer, .rise-particle, .scroll-cue-dot, .ping-soft::before, .page-in { animation: none; }
+  .text-shimmer { background-position: 50% 50%; }
+  .rise-particle { display: none; }
+  .btn-shine:hover::after { animation: none; }
 }

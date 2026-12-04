@@ -1,6 +1,7 @@
 import { ArrowRight, Building2, FileCheck2, Landmark, LineChart } from 'lucide-react'
 import { SERVICE_GROUPS } from '../lib/services'
-import { Reveal, SectionHeading } from './Reveal'
+import { motion } from 'framer-motion'
+import { GlowCard, Reveal, SectionHeading } from './Reveal'
 
 const categoryMeta = {
   'Tax and GST': { label: 'Tax & GST', icon: FileCheck2, description: 'Clear support for filing, registrations and compliance.' },
@@ -29,27 +30,29 @@ export function ServiceDiscovery() {
     <section id="services" className="section bg-ivory-100">
       <div className="container-x">
         <SectionHeading eyebrow="Our services" title="Support for every important money decision." intro="Explore our services by category. Every card connects you directly with the consultation team." />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <Reveal blur={false} className="mt-8 sm:mt-12"><div className="snap-row sm:grid-cols-2">
           {groups.map(({ key, services }, groupIndex) => {
             const meta = categoryMeta[key]
             const Icon = meta.icon
             return (
-              <Reveal key={key} delay={groupIndex * 0.06} className="h-full">
-                <article className="flex h-full flex-col rounded-[2rem] border border-navy-900/[0.08] bg-white p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift sm:p-8">
+              <div key={key} className="h-full">
+                <GlowCard as="article" className="group/card flex h-full flex-col rounded-[2rem] border border-navy-900/[0.08] bg-white p-5 shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-lift sm:p-8">
                   <div className="flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep"><Icon className="h-6 w-6" aria-hidden /></span>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep transition duration-500 group-hover/card:rotate-[8deg] group-hover/card:scale-110 group-hover/card:bg-navy-900 group-hover/card:text-gold-light"><Icon className="h-6 w-6" aria-hidden /></span>
                     <div><p className="eyebrow">Category {groupIndex + 1}</p><h3 className="mt-1 font-serif text-2xl text-navy-900">{meta.label}</h3></div>
                   </div>
-                  <p className="mt-5 text-sm leading-relaxed text-ink/65">{meta.description}</p>
-                  <ul className="mt-6 grid gap-2.5">
-                    {services.map((service) => <li key={service.slug}><a href="/consultation" className="group flex items-center justify-between gap-3 rounded-xl border border-navy-900/[0.07] px-4 py-3 text-sm font-medium text-navy-900 transition hover:border-emerald-deep/30 hover:bg-emerald-soft"><span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-emerald-deep transition-transform group-hover:translate-x-1" aria-hidden /></a></li>)}
+                  <p className="mt-4 text-sm leading-relaxed text-ink/65">{meta.description}</p>
+                  <ul className="mt-5 grid gap-2 sm:mt-6 sm:gap-2.5">
+                    {services.map((service, i) => <motion.li key={service.slug} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.5, delay: 0.15 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}><a href="/consultation" className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-navy-900/[0.07] px-4 py-3 text-sm font-medium text-navy-900 transition hover:border-emerald-deep/30 hover:bg-emerald-soft"><span>{service.title}</span><ArrowRight className="h-4 w-4 shrink-0 text-emerald-deep transition-transform group-hover:translate-x-1" aria-hidden /></a></motion.li>)}
                   </ul>
-                  <a href="/consultation" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-emerald-deep hover:underline">Book a consultation <ArrowRight className="h-4 w-4" aria-hidden /></a>
-                </article>
-              </Reveal>
+                  <a href="/consultation" className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-emerald-deep hover:underline">Book a consultation <ArrowRight className="h-4 w-4" aria-hidden /></a>
+                </GlowCard>
+              </div>
             )
           })}
         </div>
+        <p className="mt-1 text-center text-[11px] uppercase tracking-widest text-ink/40 sm:hidden">Swipe for more categories →</p>
+        </Reveal>
       </div>
     </section>
   )

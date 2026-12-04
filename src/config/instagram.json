@@ -1,10 +1,38 @@
+
 {
   "sectionTitle": "Follow Us on Instagram",
   "sectionSubtitle": "Financial knowledge, investment insights and tax updates.",
   "profileUrl": "https://www.instagram.com/prithavi_money/",
   "videos": [
-    { "id": "video-1", "title": "Investment Tips", "url": "", "active": false },
-    { "id": "video-2", "title": "Tax Updates", "url": "", "active": false },
-    { "id": "video-3", "title": "SIP Knowledge", "url": "", "active": false }
+    {
+      "id": "video-1",
+      "title": "FD vs Mutual Funds – Where Should You Invest?",
+      "url": "https://www.instagram.com/reel/De_8wiJRPYX/",
+      "active": true
+    },
+    {
+      "id": "video-2",
+      "title": "Welcome to Our New Office – Prithavi Money",
+      "url": "https://www.instagram.com/reel/DWjc3XJDC6C/",
+      "active": true
+    },
+    {
+      "id": "video-3",
+      "title": "Tax Benefits for Influencers & Content Creators",
+      "url": "https://www.instagram.com/reel/DaF6VzlE8-z/",
+      "active": true
+    },
+    {
+      "id": "video-4",
+      "title": "ITR Filing Season Is Live – File Your Taxes",
+      "url": "https://www.instagram.com/reel/DYhNN0zlRyz/",
+      "active": true
+    },
+    {
+      "id": "video-5",
+      "title": "Couple SIP – Plan Your Financial Future Together",
+      "url": "https://www.instagram.com/reel/DaaYzzBjPsr/",
+      "active": true
+    }
   ]
 }
