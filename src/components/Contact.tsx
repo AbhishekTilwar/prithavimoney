@@ -22,7 +22,7 @@ export function Contact() {
               <p className="mt-5 text-sm text-ivory/60">Available {CONTACT.hours}</p>
               <a href={LINKS.maps} {...ext} className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-ivory transition hover:bg-white/10">Open in Google Maps <ArrowUpRight className="h-4 w-4" aria-hidden /></a>
             </div>
-            <iframe title="Prithavi Money office location map" src="https://www.google.com/maps?q=Subhash%20Tekdi%2C%20behind%20Takshisila%20Vidyalay%2C%20Bharatnagar%2C%20Kailash%20Colony%2C%20Ulhasnagar%2C%20Maharashtra%20421004&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-40 w-full border-0 sm:h-60" />
+            <iframe title="Prithavi Money office location map" src="https://www.google.com/maps?q=PRITHAVI%20MONEY%2C%20Shop%20No-2%2C%20Subhash%20Tekadi%2C%20Nagsen%20Nagar%20Road%2C%20Near%20Kurla%20Camp%2C%20Ulhasnagar-421004&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-40 w-full border-0 sm:h-60" />
           </div>
         </Reveal>
         <Reveal delay={0.1} className="h-full">

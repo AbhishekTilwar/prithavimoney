@@ -7,7 +7,7 @@ export const LINKS = {
   callOffice: 'tel:+919373733529',
   instagram: 'https://www.instagram.com/prithavi_money?knvt=MWhvenZmdHZ2NGt0dQ%3D%3D&utm_source=qr',
   linkedin: 'https://www.linkedin.com/in/prithavi-trivedi-212373152/',
-  maps: 'https://maps.app.goo.gl/r854WFHVejhoK7vRA?g_st=iwb',
+  maps: 'https://www.google.com/maps/search/?api=1&query=PRITHAVI%20MONEY%2C%20Shop%20No-2%2C%20Subhash%20Tekadi%2C%20Nagsen%20Nagar%20Road%2C%20Near%20Kurla%20Camp%2C%20Ulhasnagar-421004',
   googleReviews: 'https://www.google.com/search?q=prithvi+money+ulhasnagar&oq=prithvi+mon&gs_lcrp=EgZjaHJvbWUqBggBECMYJzIGCAAQRRg5MgYIARAjGCcyDQgCEC4YrwEYxwEYgAQyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBwgGEAAYgAQyEAgHEC4YrwEYxwEYgAQYjgUyBwgIEAAYgATSAQg1ODQ2ajBqN6gCALACAA&sourceid=chrome&source=chrome&ie=UTF-8#lrd=0x3be7959ad3caec37:0xa93af9834f77d160,1,,,,',
   writeReview: 'https://www.google.com/search?q=prithvi+money+ulhasnagar&oq=prithvi+mon&gs_lcrp=EgZjaHJvbWUqBggBECMYJzIGCAAQRRg5MgYIARAjGCcyDQgCEC4YrwEYxwEYgAQyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBwgGEAAYgAQyEAgHEC4YrwEYxwEYgAQYjgUyBwgIEAAYgATSAQg1ODQ2ajBqN6gCALACAA&sourceid=chrome&source=chrome&ie=UTF-8#lrd=0x3be7959ad3caec37:0xa93af9834f77d160,1,,,,',
   incometax: 'https://www.incometax.gov.in/',
@@ -26,9 +26,9 @@ export const CONTACT = {
   hours: 'Mon–Sun: 9:00 AM – 10:00 PM',
   email: 'prithavitrivedi223@gmail.com',
   addressLines: [
-    'Subhash Tekdi, behind Takshisila Vidyalay,',
-    'Bharatnagar, Kailash Colony,',
-    'Ulhasnagar, Maharashtra 421004',
+    'PRITHAVI MONEY, Shop No-2,',
+    'Subhash Tekadi, Nagsen Nagar Road,',
+    'Near Kurla Camp, Ulhasnagar-421004',
   ],
 } as const
 

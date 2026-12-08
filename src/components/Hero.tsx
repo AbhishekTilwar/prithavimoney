@@ -4,7 +4,7 @@ import { useRef, type PointerEvent } from 'react'
 import { introOffset } from '../lib/intro'
 import { ConsultButton, WhatsAppButton } from './Button'
 
-const words = ['Your', 'Money', 'Deserves', 'a', 'Better', 'Plan.']
+const words = ['Make', 'Your', 'Money', 'Work', 'for', 'Your', 'Dreams.']
 const EASE = [0.22, 1, 0.36, 1] as const
 const o = introOffset
 
@@ -112,7 +112,7 @@ export function Hero() {
             {words.map((w, i) => (
               <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                 <motion.span
-                  className={`inline-block ${w === 'Better' || w === 'Plan.' ? 'text-shimmer italic' : ''}`}
+                  className={`inline-block ${w === 'Dreams.' ? 'text-shimmer italic' : ''}`}
                   initial={{ y: '115%', rotate: 4 }}
                   animate={{ y: 0, rotate: 0 }}
                   transition={{ delay: o + 0.25 + i * 0.09, duration: 0.9, ease: EASE }}
@@ -123,7 +123,7 @@ export function Hero() {
             ))}
           </h1>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: o + 0.9, duration: 0.7 }} className="mt-5 max-w-xl text-base leading-relaxed text-ivory/75 sm:mt-7 sm:text-lg">
-            Personalized financial guidance designed to help you make confident decisions, build financial discipline, and plan for the future.
+            Personalized financial solutions to help you invest wisely, save better, and build a secure future.
           </motion.p>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: o + 1, duration: 0.7 }} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
             <span>SIP</span><span aria-hidden className="h-1 w-1 rounded-full bg-gold/60" /><span>Income Tax</span><span aria-hidden className="h-1 w-1 rounded-full bg-gold/60" /><span>GST</span>

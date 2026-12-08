@@ -1,7 +1,5 @@
 import { introOffset } from '../lib/intro'
-import { ArrowRight, BadgeCheck, Building2, FileCheck2, Landmark, ShieldCheck, TrendingUp } from 'lucide-react'
-import { ConsultButton } from './Button'
-import { CONTACT } from '../lib/constants'
+import { BadgeCheck, Building2, FileCheck2, Landmark, ShieldCheck, TrendingUp } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { CountUp, GlowCard, Reveal, SectionHeading, Stagger, StaggerItem } from './Reveal'
 
@@ -74,11 +72,9 @@ export function AboutPage() {
       <div className="container-x">
         <div className="max-w-3xl"><p className="eyebrow">What we do</p><h2 className="h2 mt-4">Practical support for your next financial step.</h2></div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {offerings.map(({ icon: Icon, title, detail }, index) => <Reveal key={title} delay={(index % 3) * 0.05}><article className="h-full rounded-3xl border border-navy-900/10 bg-white p-6 shadow-soft"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep"><Icon className="h-5 w-5" aria-hidden /></span><h3 className="mt-5 font-serif text-2xl text-navy-900">{title}</h3><p className="mt-3 text-sm leading-relaxed text-ink/70">{detail}</p><a href="/#services" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-emerald-deep hover:underline">Explore services <ArrowRight className="h-4 w-4" aria-hidden /></a></article></Reveal>)}
+          {offerings.map(({ icon: Icon, title, detail }, index) => <Reveal key={title} delay={(index % 3) * 0.05}><article className="h-full rounded-3xl border border-navy-900/10 bg-white p-6 shadow-soft"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep"><Icon className="h-5 w-5" aria-hidden /></span><h3 className="mt-5 font-serif text-2xl text-navy-900">{title}</h3><p className="mt-3 text-sm leading-relaxed text-ink/70">{detail}</p></article></Reveal>)}
         </div>
       </div>
     </section>
-
-    <section className="section pt-0"><div className="container-x"><div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-emerald-soft p-8 sm:flex-row sm:items-center sm:p-10"><div><p className="eyebrow">Start a conversation</p><h2 className="mt-3 font-serif text-3xl text-navy-900">Let&rsquo;s make your next step clearer.</h2><p className="mt-2 text-sm text-ink/70">Serving individuals and organisations from {CONTACT.addressLines[2]}.</p></div><ConsultButton>Book a consultation</ConsultButton></div></div></section>
   </>
 }

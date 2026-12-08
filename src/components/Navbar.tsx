@@ -2,12 +2,15 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NAV } from '../lib/constants'
-import { SERVICE_GROUPS, serviceForPath, servicePath } from '../lib/services'
+import { ALL_SERVICES, SERVICE_GROUPS, serviceForPath, servicePath } from '../lib/services'
 import { ConsultButton } from './Button'
 import { Logo } from './Logo'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const SPY_IDS = ['home', 'about', 'services', 'contact']
+const serviceMenuGroups = SERVICE_GROUPS.map((group) => group.title === 'Business and NRI'
+  ? { ...group, services: [...group.services, ...ALL_SERVICES.filter((service) => service.slug === 'uk-us-taxation')] }
+  : group)
 
 const normalise = (p: string) => p.replace(/\/$/, '') || '/'
 
@@ -36,13 +39,13 @@ function ServicesMenu({ onNavigate, mobile = false, linkClass, indicator, onHove
     {!mobile && indicator}
     <AnimatePresence>
       {servicesOpen && (mobile ? <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.35, ease: EASE }} className="overflow-hidden pb-4 pl-3">
-        {SERVICE_GROUPS.map((group) => <div key={group.title} className="mt-4">
+        {serviceMenuGroups.map((group) => <div key={group.title} className="mt-4">
           <p className="text-xs font-semibold uppercase tracking-widest text-emerald-deep">{group.title}</p>
           <div className="mt-2 grid grid-cols-1 gap-1 min-[400px]:grid-cols-2 min-[400px]:gap-2">{group.services.map((service) => <a key={service.slug} href={servicePath(service.slug)} onClick={onNavigate} className="flex min-h-11 items-center rounded-lg px-2 py-2 text-sm text-ink/75 active:bg-emerald-soft hover:bg-emerald-soft">{service.title}</a>)}</div>
         </div>)}
       </motion.div> : <motion.div initial={{ opacity: 0, y: 12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.98 }} transition={{ duration: 0.25, ease: EASE }} className="absolute left-1/2 top-full mt-4 w-[390px] -translate-x-1/2 rounded-2xl border border-navy-900/10 bg-ivory p-4 shadow-lift">
         <a href="/#services" onClick={() => setServicesOpen(false)} className="mb-3 block rounded-xl bg-navy-900 px-4 py-3 text-sm font-medium text-ivory">View all services</a>
-        {SERVICE_GROUPS.map((group) => <div key={group.title} className="border-t border-navy-900/10 py-3">
+        {serviceMenuGroups.map((group) => <div key={group.title} className="border-t border-navy-900/10 py-3">
           <p className="px-2 text-xs font-semibold uppercase tracking-widest text-emerald-deep">{group.title}</p>
           <ul className="mt-1 grid grid-cols-2 gap-1">{group.services.map((service) => <li key={service.slug}><a href={servicePath(service.slug)} onClick={() => setServicesOpen(false)} className="block rounded-lg px-2 py-2 text-xs leading-snug text-ink/75 hover:bg-emerald-soft hover:text-emerald-deep">{service.title}</a></li>)}</ul>
         </div>)}
