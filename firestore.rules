@@ -6,28 +6,92 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.admin == true;
     }
 
+    function commonConsultationValid() {
+      return request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.mobile is string
+        && request.resource.data.mobile.size() >= 10
+        && request.resource.data.mobile.size() <= 16
+        && request.resource.data.status == 'New'
+        && request.resource.data.adminNotes == ''
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function dynamicConsultationValid() {
+      return request.resource.data.keys().hasAll([
+          'email', 'referralSource', 'selectedServices', 'selectedServiceIds',
+          'serviceAnswers', 'packageInterest', 'additionalComments', 'contactConsent'
+        ])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.referralSource is string
+        && request.resource.data.referralSource.size() <= 120
+        && request.resource.data.selectedServices is list
+        && request.resource.data.selectedServices.size() > 0
+        && request.resource.data.selectedServices.size() <= 11
+        && request.resource.data.selectedServiceIds is list
+        && request.resource.data.selectedServiceIds.size() > 0
+        && request.resource.data.selectedServiceIds.size() <= 11
+        && request.resource.data.selectedServices.size() == request.resource.data.selectedServiceIds.size()
+        && request.resource.data.selectedServiceIds.hasOnly([
+          'mutual-funds', 'itr', 'gst-returns', 'mca-roc', 'term-insurance',
+          'fixed-deposits-bonds', 'company-formation', 'uk-us-taxation',
+          'home-loans', 'other-loans', 'real-estate'
+        ])
+        && request.resource.data.serviceAnswers is map
+        && request.resource.data.serviceAnswers.size() <= 11
+        && request.resource.data.serviceAnswers.keys().hasOnly(request.resource.data.selectedServiceIds)
+        && request.resource.data.packageInterest in ['', 'Yes', 'No']
+        && request.resource.data.additionalComments is string
+        && request.resource.data.additionalComments.size() <= 3000
+        && request.resource.data.contactConsent == true
+        && request.resource.data.investmentDuration is string
+        && request.resource.data.understandsRisk is bool
+        && (request.resource.data.riskAppetite == null || request.resource.data.riskAppetite is string)
+        && request.resource.data.previousMutualFundExperience is bool
+        && request.resource.data.investmentTypes is list
+        && request.resource.data.investmentAmount is number
+        && request.resource.data.investmentAmount >= 0
+        && request.resource.data.investmentAmountLabel is string
+        && request.resource.data.otherProducts is list
+        && request.resource.data.licMonthlyPremium is number
+        && request.resource.data.licMonthlyPremium >= 0
+        && request.resource.data.financialConcern is string
+        && request.resource.data.financialConcern.size() <= 3000
+        && request.resource.data.serviceEnquiry is string;
+    }
+
+    function legacyConsultationValid() {
+      return request.resource.data.keys().hasAll([
+          'investmentDuration', 'understandsRisk', 'riskAppetite',
+          'previousMutualFundExperience', 'investmentTypes', 'investmentAmount',
+          'otherProducts', 'licMonthlyPremium', 'financialConcern'
+        ])
+        && request.resource.data.investmentDuration in ['Less Than Five Years', '5 - 7 Years', '7 - 10 Years', 'More Than 10 Years']
+        && request.resource.data.understandsRisk is bool
+        && (request.resource.data.riskAppetite == null || request.resource.data.riskAppetite in ['Less Risk', 'Medium Risk', 'High Risk', 'Not Able To Decide'])
+        && request.resource.data.previousMutualFundExperience is bool
+        && request.resource.data.investmentTypes is list && request.resource.data.investmentTypes.size() > 0
+        && request.resource.data.investmentAmount is number && request.resource.data.investmentAmount > 0
+        && request.resource.data.otherProducts is list
+        && request.resource.data.licMonthlyPremium is number && request.resource.data.licMonthlyPremium >= 0
+        && request.resource.data.financialConcern is string && request.resource.data.financialConcern.size() <= 2000;
+    }
+
     match /consultations/{consultationId} {
       allow create: if request.resource.data.keys().hasOnly([
         'name', 'mobile', 'investmentDuration', 'understandsRisk', 'riskAppetite',
         'previousMutualFundExperience', 'investmentTypes', 'investmentAmount',
         'otherProducts', 'licMonthlyPremium', 'financialConcern', 'status',
-        'adminNotes', 'createdAt', 'updatedAt'
+        'adminNotes', 'createdAt', 'updatedAt', 'serviceEnquiry',
+        'investmentAmountLabel', 'email', 'referralSource', 'selectedServices',
+        'selectedServiceIds', 'serviceAnswers', 'packageInterest',
+        'additionalComments', 'contactConsent'
       ])
-      && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
-      && request.resource.data.mobile is string && request.resource.data.mobile.size() >= 10 && request.resource.data.mobile.size() <= 16
-      && request.resource.data.investmentDuration in ['Less Than Five Years', '5 - 7 Years', '7 - 10 Years', 'More Than 10 Years']
-      && request.resource.data.understandsRisk is bool
-      && (request.resource.data.riskAppetite == null || request.resource.data.riskAppetite in ['Less Risk', 'Medium Risk', 'High Risk', 'Not Able To Decide'])
-      && request.resource.data.previousMutualFundExperience is bool
-      && request.resource.data.investmentTypes is list && request.resource.data.investmentTypes.size() > 0
-      && request.resource.data.investmentAmount is number && request.resource.data.investmentAmount > 0
-      && request.resource.data.otherProducts is list
-      && request.resource.data.licMonthlyPremium is number && request.resource.data.licMonthlyPremium >= 0
-      && request.resource.data.financialConcern is string && request.resource.data.financialConcern.size() <= 2000
-      && request.resource.data.status == 'New'
-      && request.resource.data.adminNotes == ''
-      && request.resource.data.createdAt == request.time
-      && request.resource.data.updatedAt == request.time;
+      && commonConsultationValid()
+      && (dynamicConsultationValid() || legacyConsultationValid());
 
       allow read: if isAdmin();
       allow update: if isAdmin()

@@ -5,11 +5,11 @@ import { LINKS } from '../lib/constants'
 import { Reveal, SectionHeading } from './Reveal'
 
 const spotlights = [
-  { src: '/ads/ad-1.jpg', alt: 'MSMEs and startups funding scheme spotlight', title: 'Business funding', text: 'Funding support for MSMEs and startups, with guidance on the process.' },
-  { src: '/ads/ad-2.jpg', alt: 'Income tax return filing spotlight', title: 'Income tax filing', text: 'File your return accurately and on time, with a clear checklist of what you need.' },
-  { src: '/ads/ad-3.jpg', alt: 'Credit Basket personal loan document checklist spotlight', title: 'Loan support', text: 'Know the documents you need before you apply for a personal loan.' },
-  { src: '/ads/ad-4.jpg', alt: 'Prithavi Money investment and tax filing spotlight', title: 'Our services', text: 'Investments, tax filing and compliance, handled together under one roof.' },
-  { src: '/ads/ad-5.jpg', alt: 'Prithavi Money financial services spotlight', title: 'Financial guidance', text: 'Practical, goal-based guidance for your next financial decision.' },
+  { src: '/ads/ad-1.jpg', alt: 'Income tax slab (New) image', title: 'Income Tax Slab (New)', text: 'Updated income tax slabs with detailed breakdown of tax rates and deductions.' },
+  { src: '/ads/ad-2.jpg', alt: 'Income tax slab (Old) image', title: 'Income Tax Slab (Old)', text: 'Previous year income tax slabs for reference and comparison.' },
+  { src: '/ads/ad-3.jpg', alt: 'SIP and step-up SIP investment plans image', title: 'SIP & Step-up SIP', text: 'Systematic Investment Plans with automatic step-up options to grow your wealth faster.' },
+  { src: '/ads/ad-4.jpg', alt: 'GST registration process and requirements image', title: 'GST Registration', text: 'Complete guide to GST registration, compliance and filing for businesses.' },
+  { src: '/ads/ad-5.jpg', alt: 'Mediclaim insurance coverage and benefits image', title: 'Mediclaim Insurance', text: 'Comprehensive health insurance coverage with zero sub-limits on room rent.' },
 ]
 
 const INTERVAL_MS = 5000

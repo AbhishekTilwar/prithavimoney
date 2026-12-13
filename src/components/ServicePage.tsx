@@ -15,6 +15,7 @@ type ServiceContent = {
   offerings: string[]
   note?: string
   partner?: { label: string; href: string; note: string }
+  quickLinks?: { webRegistration: string; mobileApp: string }
   reviews?: { name: string; service: string; quote: string }[]
 }
 
@@ -24,6 +25,10 @@ const content: Record<string, ServiceContent> = {
     offerings: ['SIP — invest regularly in line with a chosen plan.', 'Lump sum — invest a one-time amount after discussing your needs.', 'SWP — set up planned withdrawals; this is not a guaranteed or assured lifetime pension.', 'STP — transfer investments between eligible schemes over time.'],
     note: 'Mutual fund investments are subject to market risks. Returns and withdrawal amounts are not guaranteed.',
     partner: { label: 'Invest now', href: LINKS.fundbazaarMutualFunds, note: 'Use the customised Fundbazaar link for mutual fund access.' },
+    quickLinks: {
+      webRegistration: 'https://www.fundzbazar.com/customisedlinkregistration/7c7723/2364252364252f612a2a7425266b7c246c3c2364252f612a',
+      mobileApp: 'https://fundzbazar.com/Link/uov-RhHPudk',
+    },
     reviews: [
       { name: 'Caroline Thomas', service: 'ITR & SIP Investments', quote: 'All my SIPs are being handled by him. He explains everything in detail, which is the best thing.' },
       { name: 'Kajal Maheshwari', service: 'SIP Investments', quote: 'I started my SIP from my first salary with Prithavi Money. I would definitely recommend visiting their office.' },
@@ -112,7 +117,12 @@ export function ServicePage({ service }: { service: Service }) {
             <span className="inline-flex items-center gap-2 rounded-full border border-gold-light/30 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold-light"><Icon className="h-4 w-4" aria-hidden />{service.category}</span>
             <h1 className="mt-6 font-serif text-5xl font-normal leading-tight sm:text-6xl">{service.title}</h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ivory/75">{details.intro}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row"><ConsultButton variant="gold">Enquire about {service.title}</ConsultButton><Button href={LINKS.whatsapp} variant="ghostDark" icon="whatsapp">WhatsApp us</Button></div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {details.quickLinks ? <>
+                <a href={details.quickLinks.webRegistration} {...ext} className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-deep px-6 py-3 font-medium text-ivory transition hover:bg-gold-light hover:text-navy-900"><ArrowRight className="h-4 w-4" aria-hidden />FundzBazar Link</a>
+                <a href={details.quickLinks.mobileApp} {...ext} className="inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-6 py-3 font-medium text-ivory transition hover:bg-gold-light hover:text-navy-900"><ArrowRight className="h-4 w-4" aria-hidden />FundzBazar Mobile</a>
+              </> : <><ConsultButton variant="gold">Enquire about {service.title}</ConsultButton><Button href={LINKS.whatsapp} variant="ghostDark" icon="whatsapp">WhatsApp us</Button></>}
+            </div>
           </div>
         </div>
       </section>
@@ -127,6 +137,26 @@ export function ServicePage({ service }: { service: Service }) {
               <p className="mt-4 text-base leading-relaxed text-ink/70">{service.who}</p>
               <ul className="mt-8 grid gap-4 sm:grid-cols-2">{details.offerings.map((item) => <li key={item} className="flex gap-3 rounded-2xl border border-navy-900/10 bg-white p-5 text-sm leading-relaxed text-ink/75"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-deep" aria-hidden />{item}</li>)}</ul>
               {details.note && <p className="mt-6 rounded-2xl bg-ivory-100 p-5 text-sm leading-relaxed text-ink/65">{details.note}</p>}
+              {details.quickLinks && (
+                <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  <a href={details.quickLinks.webRegistration} {...ext} className="group relative overflow-hidden rounded-2xl border border-gold-light/30 bg-gradient-to-br from-emerald-50 to-teal-50 p-6 text-left transition hover:border-emerald-deep hover:shadow-md">
+                    <div className="relative z-10">
+                      <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-emerald-deep/75">Register Online</p>
+                      <h3 className="font-serif text-lg text-navy-900 group-hover:text-emerald-deep">FundzBazar Link</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-emerald-deep/60">Complete your mutual fund registration seamlessly.</p>
+                    </div>
+                    <ArrowRight className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-deep opacity-0 transition group-hover:opacity-100" aria-hidden />
+                  </a>
+                  <a href={details.quickLinks.mobileApp} {...ext} className="group relative overflow-hidden rounded-2xl border border-gold-light/30 bg-gradient-to-br from-blue-50 to-indigo-50 p-6 text-left transition hover:border-navy-900 hover:shadow-md">
+                    <div className="relative z-10">
+                      <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-navy-900/75">Mobile App</p>
+                      <h3 className="font-serif text-lg text-navy-900 group-hover:text-emerald-deep">FundzBazar Mobile</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-navy-900/60">Access your investments on the go.</p>
+                    </div>
+                    <ArrowRight className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-900 opacity-0 transition group-hover:opacity-100" aria-hidden />
+                  </a>
+                </div>
+              )}
             </div>
             <aside className="h-fit rounded-3xl bg-ivory-100 p-7 lg:sticky lg:top-24">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep"><ShieldCheck className="h-5 w-5" aria-hidden /></div>
