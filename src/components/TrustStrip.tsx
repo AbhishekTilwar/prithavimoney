@@ -33,7 +33,7 @@ export function TrustStrip() {
           <TapeItems hidden />
         </div>
       </div>
-      <Stagger className="container-x grid grid-cols-2 gap-3 py-6 sm:gap-4 sm:py-8 lg:grid-cols-4" stagger={0.08}>
+      <Stagger className="container-x hidden gap-3 py-6 sm:grid sm:grid-cols-2 sm:gap-4 sm:py-8 lg:grid-cols-4" stagger={0.08}>
         {items.map(({ icon: Icon, label }) => (
           <StaggerItem key={label}><div className="fin-card group flex h-full flex-col items-center justify-center gap-2 rounded-2xl border border-navy-900/[0.07] bg-white px-3 py-4 text-center text-sm font-medium text-navy-900 shadow-soft sm:flex-row sm:gap-3 sm:text-[15px]">
             <Icon className="h-5 w-5 shrink-0 text-gold transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-125" strokeWidth={1.5} aria-hidden />
